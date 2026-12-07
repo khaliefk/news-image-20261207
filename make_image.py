@@ -27,6 +27,8 @@ ORANGE = (232, 122, 26)
 AMBER = (245, 178, 32)
 GREEN = (34, 122, 62)
 GRAY = (105, 105, 105)
+DARKGRAY = (50, 50, 50)
+MIDGRAY = (70, 70, 70)
 WHITE = (255, 255, 255)
 SAND = (232, 217, 176)
 
@@ -187,14 +189,17 @@ def icon_gambia(d, x, y):
     d.text((p(x + 38), p(y + 56)), "VOTE", font=sb(17), fill=WHITE)
 
 
-def panel(d, x, y, w, h, tag, tag_color, headline, sub, source, icon):
+def panel(d, x, y, w, h, tag, tag_color, headline, sub, source, icon,
+          fresh=None):
     d.rectangle(bx(x, y, x + w, y + h), fill=CARD, outline=INK, width=p(2))
-    pill(d, x + 16, y + 12, tag, tag_color)
+    end_x = pill(d, x + 16, y + 12, tag, tag_color)
+    if fresh:
+        pill(d, end_x + 8, y + 12, fresh, INK)
     icon(d, x + w - 140, y + 66)
     hl = wrap(d, headline, sb(29), w - 168)
     yy = lines_at(d, x + 16, y + 52, hl, sb(29), INK, 35)
     lines_at(d, x + 16, yy + 6, wrap(d, sub, sn(20), w - 168), sn(20), INK, 26)
-    d.text((p(x + 16), p(y + h - 28)), source, font=sn(16), fill=GRAY)
+    d.text((p(x + 16), p(y + h - 30)), source, font=sb(20), fill=DARKGRAY)
 
 
 def main():
@@ -211,7 +216,7 @@ def main():
 
     # Lead story
     d.text((p(36), p(160)), "MIDDLE EAST · ISRAEL", font=sb(23), fill=RED)
-    yy = lines_at(d, 36, 188, ["EISENKOT TO UNSEAT", "NETANYAHU"],
+    yy = lines_at(d, 36, 188, ["EISENKOT MOVES TO", "UNSEAT NETANYAHU"],
                   serif_b(46), INK, 52)
     deck = ("Ex-military chief Gadi Eisenkot told the president Sunday he has "
             "formed a government. A confidence vote in days could end "
@@ -225,7 +230,7 @@ def main():
             "3 commanders. Six dead incl. 2 children, officials say.")
     lines_at(d, 50, box_top + 34, wrap(d, gaza, sn(19), 578), sn(19), INK, 24)
     d.text((p(36), p(box_top + 96)), "Reuters · AP · 6 Dec 2026",
-           font=sn(16), fill=GRAY)
+           font=sb(20), fill=DARKGRAY)
 
     draw_parliament(d, 848, 188)
     draw_ballot(d, 848, 382)
@@ -240,22 +245,23 @@ def main():
     panel(d, 36, 516, 468, 212, "ASIA · PAKISTAN", TEAL,
           "MINE BOMB KILLS NINE",
           "2,000-kg car bomb at Reko Diq mine. 19 hostages freed.",
-          "Reuters · CNN · 6 Dec 2026", icon_mine)
+          "Reuters · CNN · 6 Dec 2026", icon_mine, fresh="SUNDAY")
     panel(d, 520, 516, 468, 212, "AMERICAS · USA", NAVY,
           "TRUMP DEMANDS GIANT CUT",
           "Trump says cut hard. Markets bet 96% on a hike Wed.",
-          "Bloomberg · 6 Dec 2026", icon_fed)
+          "Bloomberg · 6 Dec 2026", icon_fed, fresh="SUNDAY")
     panel(d, 36, 742, 468, 212, "EUROPE · UKRAINE", RED,
           "FIVE DEAD AS TALKS WAIT",
-          "Ukraine says 724 strikes hit Zaporizhzhia. Plant on grid.",
-          "Moscow Times · Politico · 6 Dec", icon_ukraine)
+          "Ukraine says five dead in 724 strikes. Talks await Russia.",
+          "Moscow Times · Politico · 6 Dec 2026", icon_ukraine,
+          fresh="SUNDAY")
     panel(d, 520, 742, 468, 212, "AFRICA · GAMBIA", GREEN,
           "BARROW WINS THIRD TERM",
-          "Sunday: Barrow 39%, Darboe 34%. Turnout 68.8%.",
+          "Sunday: Barrow 39%, Darboe 35%. Turnout 68.8%.",
           "Reuters · 6 Dec 2026", icon_gambia)
 
     centered(d, 968, "Every story names its source and date · Monday 7 December 2026",
-             sn(16), GRAY)
+             sb(17), MIDGRAY)
 
     out = img.resize((1024, 1024), Image.LANCZOS)
     path = Path(__file__).resolve().parent / "entry.png"
